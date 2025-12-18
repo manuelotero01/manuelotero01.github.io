@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manuel Otero González - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #000000;
+            background: linear-gradient(135deg, #E0F7FA 0%, #B2EBF2 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0093E9 0%, #80D0C7 100%);
+            color: white;
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .profile-section {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            object-fit: cover;
+            background: linear-gradient(135deg, #0093E9 0%, #80D0C7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        nav {
+            background-color: rgba(0, 71, 119, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem 1.5rem;
+            margin: 0 0.3rem;
+            display: inline-block;
+            transition: all 0.3s;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background-color: #0093E9;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section h2 {
+            color: #006dac;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid #006dac;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        section h2::before {
+            content: '●';
+            color: #1619c7;
+            font-size: 1.5rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .timeline-item {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            padding-left: 2rem;
+            border-left: 3px solid #1619c7;
+            background: linear-gradient(to right, rgba(0, 147, 233, 0.05), transparent);
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .timeline-item:hover {
+            border-left-width: 6px;
+            padding-left: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0, 147, 233, 0.15);
+        }
+
+        .timeline-item h3 {
+            color: rgb(0, 0, 0);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .timeline-item .date {
+            color: #0093E9;
+            font-style: italic;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .timeline-item p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .research-intro {
+            background: linear-gradient(135deg, rgba(0, 147, 233, 0.1), rgba(22, 199, 154, 0.1));
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #1619c7;
+        }
+
+        .publications {
+            margin-top: 2rem;
+        }
+
+        .publications h3 {
+            color: rgb(0, 0, 0);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .publication-item {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border-left: 4px solid #1619c7;
+            transition: all 0.3s;
+        }
+
+        .publication-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .publication-item strong {
+            color: rgb(0, 0, 0);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .publication-item em {
+            color: #0093E9;
+            font-weight: 600;
+        }
+
+        .publication-item a {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: #1619c7;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .publication-item a:hover {
+            color: #0093E9;
+            text-decoration: underline;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #f9f9f9 0%, #fff 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border-top: 4px solid #0093E9;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #0093E9, #16C79A);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 147, 233, 0.25);
+        }
+
+        .project-card h3 {
+            color: rgb(0, 0, 0);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .project-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #0093E9 0%, #80D0C7 100%);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            object-fit: cover;
+        }
+
+        .project-image-container {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #0093E9 0%, #80D0C7 100%);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .project-logo-circular {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, rgba(0, 147, 233, 0.1), rgba(22, 199, 154, 0.1));
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .contact-info a {
+            color: white;
+            background: linear-gradient(135deg, #0093E9 0%, #16C79A 100%);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 147, 233, 0.3);
+        }
+
+        .contact-info a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 147, 233, 0.4);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #333 0%, #1a1a1a 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        .likes-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .likes-container {
+            display: flex;
+            flex-direction: row;       
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;                 
+        }
+
+        .like-button {
+            background: linear-gradient(135deg, #0093E9 0%, #16C79A 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 147, 233, 0.3);
+            font-weight: bold;
+        }
+
+        .like-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 147, 233, 0.5);
+        }
+
+        .like-button:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .like-button.liked {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+        }
+
+        .likes-count {
+            font-size: 1.5rem;
+            color: #0093E9;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .likes-count span {
+            font-size: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .profile-image {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+
+            nav a {
+                display: block;
+                margin: 0.5rem 0;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-info a {
+                width: 80%;
+            }
+
+            .likes-container {
+                flex-direction: column;    
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="profile-section">
+            <img src="IMG_20251217_192608.jpg" alt="Manuel Otero González" class="profile-image"> 
+            <!-- <div class="profile-image">MO</div> -->
+            <div>
+                <h1>Manuel Otero González</h1>
+                <p>PhD Student | Telecommunications Engineer | Deep Learning Engineer</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#investigacion">Investigación</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="container">
+        <section id="sobre-mi">
+            <h2>Sobre mí</h2>
+            <div class="about-content">
+                <p>Soy un profesional apasionado por la tecnología y la innovación, con formación en inteligencia artificial y experiencia en la investigación académica. Me impulsa la curiosidad y el interés por afrontar desafíos complejos mediante tecnologías emergentes, aprovechando el potencial transformador de la IA para resolver problemas antes inalcanzables.</p>
+                <p>Actualmente formo parte del programa 
+                    <a href="https://momentum.csic.es/" target="_blank" rel="noopener noreferrer" style="color: black; font-weight: bold; text-decoration: none;">
+                    Momentum-CSIC
+                    </a> 
+                    donde participo en proyectos de investigación centrados en el análisis de audio y la detección de deepfakes.</p>
+            </div>
+        </section>
+
+        <section id="trayectoria">
+            <h2>Trayectoria Profesional</h2>
+            
+            <div class="timeline-item" onclick="window.open('https://illa.csic.es/es/org-structure/laboratorio-fonetica', '_blank')">
+                <h3>Contratado Predoctoral - Laboratorio de Fonética - ILLA - CCHS - CSIC</h3>
+                <div class="date">2025 - Presente</div>
+                <p>Deteción de deepfakes en audio y voz.</p>
+            </div>
+
+            <div class="timeline-item" onclick="window.open('https://audias.ii.uam.es/', '_blank')">
+                <h3>Personal Investigador - AUDIAS (Audio, Data Intelligence and Speech) - UAM</h3>
+                <div class="date">2025</div>
+                <p>Investigación en el campo del reconocimiento de emociones en audio utilizando arquitecturas basadas en modelos fundacionales entrenados en bases de datos como MSP-Podcast. Mi trabajo se centra en un enfoque multimodal (audio y texto) y en estrategias de fusión para mejorar la robustez del sistema.</p>
+            </div>
+
+            <div class="timeline-item" onclick="window.open('https://www.uam.es/eps/inicio', '_blank')">
+                <h3>Formación Académica</h3>
+                <div class="date">2023 - 2025</div>
+                <p><strong> Máster Universitario en Deep Learning for Audio and Video Signal Processing</strong> - Universidad Autónoma de Madrid.</p>
+                <br><br>
+                <div class="date">2019 - 2023</div>
+                <p><strong>Grado en Ingeniería de Tecnologías y Servicios de Telecomunicación (EUR-ACE®)</strong> - Universidad Autónoma de Madrid.</p>
+            </div>
+        </section>
+
+        <section id="investigacion">
+            <h2>Investigación</h2>
+            <div class="research-intro">
+                <p>Actualmente me centro en la detección de deepfakes y en la verificación de locutor en audios manipulados. </p>
+            </div>
+
+            
+            <div class="publications">
+                <h3>Publicaciones Destacadas</h3>
+                
+                <div class="publication-item">
+                    <strong>VoxCeleb-ESP: Preliminary Experiments Detecting Spanish Celebrities from Their Voices</strong>
+                    <em>Beltrán Labrador, Manuel Otero-Gonzalez, Alicia Lozano-Diez, Daniel Ramos, Doroteo T. Toledano, Joaquin Gonzalez-Rodriguez, 2023</em>
+                    <p>Investigación pionera en el desarrollo de un dataset para el reconocimiento de celebridades españolas mediante análisis de voz. Este trabajo establece las bases para sistemas de verificación biométrica en el contexto hispanohablante.</p>
+                    <a href="https://arxiv.org/abs/2401.09441" target="_blank"> Ver publicación en arXiv →</a>
+                </div>
+                
+                <div class="publication-item">
+                    <strong>Próximas Publicaciones</strong>
+                    <em>En desarrollo</em>
+                    <p>Cross-attention in multimodal systems for emotion recognition tasks based on the MSP-Podcast corpus.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos">
+            <h2>Proyectos</h2>
+            
+            <div class="project-grid">
+                <div class="project-card" onclick="window.open('https://momentum.csic.es/', '_blank')">
+                    <div class="project-image-container">
+                        <img src="Logo-Momentum.png" alt="Logo Momentum" class="project-logo-circular">
+                    </div>
+                    <h3>Detección de Deepfakes en Audio y Voz</h3>
+                    <p>En este proyecto se busca combinar sistemas automáticos de verificación de hablantes con conocimientos lingüístico-fonéticos para diferenciar voces reales de deepfakes.</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image-container">
+                        <img src="update2.png" alt="Próximo proyecto" class="project-logo-circular">
+                    </div>
+                    <h3>Próximamente</h3>
+                    <p>Nuevos proyectos relacionados con inteligencia artificial aplicada al procesamiento de señales de audio. Mantente atento para más actualizaciones.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="likes-section">
+            <h2 style="border: none; padding-bottom: 0;">¿Te gusta mi trabajo?</h2>
+            <p style="margin-bottom: 1.5rem; color: #666;">¡Dale like a este portfolio!</p>
+            <div class="likes-container">
+                <button id="likeButton" class="like-button" onclick="toggleLike()">
+                    <span id="likeIcon">👍</span>
+                    <span id="likeText">Me gusta</span>
+                </button>
+                <div class="likes-count">
+                    <span>❤️</span>
+                    <span id="likesCount">0</span> likes
+                </div>
+            </div>
+        </div>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <div class="contact-box">
+                <p>¿Interesado en colaborar o conocer más sobre mi trabajo? Estaré encantado de conversar contigo.</p>
+                
+                <div class="contact-info">
+                    <a href="mailto:manuel.otero@cchs.csic.es"> Email</a>
+                    <a href="https://github.com/mxnuueel01"> GitHub</a>
+                    <a href="https://www.linkedin.com/in/manuel-otero-gonzález-2322b1311"> LinkedIn</a>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Creado por Manuel Otero González. Todos los derechos reservados.</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { 
+            getFirestore, doc, getDoc, setDoc, updateDoc 
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+
+        // CONFIGURACIÓN DE FIREBASE
+        const firebaseConfig = {
+            apiKey: "AIzaSyDlBCsE2ysv6-FHv_gDGCZ1J3v9HXZPh_A",
+            authDomain: "contador-likes-e7464.firebaseapp.com",
+            projectId: "contador-likes-e7464",
+            storageBucket: "contador-likes-e7464.firebasestorage.app",
+            messagingSenderId: "158271767178",
+            appId: "1:158271767178:web:901922a4ae7720e7aa2373",
+            measurementId: "G-95Z42SNPVQ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const analytics = getAnalytics(app);
+
+        // VARIABLES LOCALES
+        let hasLiked = localStorage.getItem('user-has-liked') === 'true';
+        const COLLECTION = "likes";
+        const DOC_ID = "portfolio";
+
+        // LEER CONTADOR GLOBAL DESDE FIREBASE
+        async function loadLikes() {
+            try {
+                const ref = doc(db, COLLECTION, DOC_ID);
+                const snap = await getDoc(ref);
+
+                let count = 0;
+
+                if (snap.exists()) {
+                    count = snap.data().count || 0;
+                }
+
+                document.getElementById('likesCount').textContent = count;
+
+                if (hasLiked) {
+                    updateLikeButton();
+                }
+            } catch (error) {
+                console.error("Error al cargar likes:", error);
+                document.getElementById('likesCount').textContent = "0";
+            }
+        }
+
+        // LIKE / UNLIKE GLOBAL CON FIREBASE
+        async function toggleLike() {
+            const button = document.getElementById('likeButton');
+            const ref = doc(db, COLLECTION, DOC_ID);
+
+            try {
+                const snap = await getDoc(ref);
+                let current = snap.exists() ? snap.data().count || 0 : 0;
+
+                let newValue;
+
+                if (!hasLiked) {
+                    // AUMENTAR LIKE
+                    newValue = current + 1;
+                    hasLiked = true;
+                    localStorage.setItem('user-has-liked', 'true');
+                } else {
+                    // DISMINUIR LIKE
+                    newValue = Math.max(0, current - 1);
+                    hasLiked = false;
+                    localStorage.removeItem('user-has-liked');
+                }
+
+                await updateDoc(ref, { count: newValue });
+
+                document.getElementById('likesCount').textContent = newValue;
+                updateLikeButton();
+
+                // pequeña animación
+                button.style.animation = 'none';
+                setTimeout(() => { button.style.animation = ''; }, 10);
+
+            } catch (error) {
+                console.error("Error al procesar el like:", error);
+                alert("Hubo un error al procesar tu like. Por favor, intenta de nuevo.");
+            }
+        }
+
+        // ACTUALIZAR ESTADO VISUAL DEL BOTÓN
+        function updateLikeButton() {
+            const button = document.getElementById('likeButton');
+            const icon = document.getElementById('likeIcon');
+            const text = document.getElementById('likeText');
+
+            if (hasLiked) {
+                button.classList.add('liked');
+                icon.textContent = '❤️';
+                text.textContent = '¡Te gusta!';
+            } else {
+                button.classList.remove('liked');
+                icon.textContent = '👍';
+                text.textContent = 'Me gusta';
+            }
+        }
+
+        // INICIALIZAR CONTADOR EN FIREBASE
+        async function initCounter() {
+            const ref = doc(db, COLLECTION, DOC_ID);
+
+            try {
+                const snap = await getDoc(ref);
+                if (!snap.exists()) {
+                    await setDoc(ref, { count: 0 });
+                }
+            } catch (error) {
+                console.error("Error al crear contador:", error);
+            }
+
+            loadLikes();
+        }
+
+        // Hacer accesible la función toggleLike globalmente
+        window.toggleLike = toggleLike;
+
+        // Inicializar
+        initCounter();
+    </script>
+    
+</body>
+</html>
